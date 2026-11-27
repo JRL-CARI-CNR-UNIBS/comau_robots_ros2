@@ -10,7 +10,10 @@
                                                       topic_fdb_pos_name:=robot/arm1/real_joints_positions
                                                       topic_fdb_vel_name:=robot/arm1/real_joints_velocities
                                                       topic_cmd_name:=robot/arm1/target_joints_trajectory
-                                                      read_only:=false">
+                                                      read_only:=false
+                                                      initial_positions:='0.0 0.0 -1.57 0.0 0.0 0.0'">
+
+    <xacro:property name="initial_q" value="${str(initial_positions).split()}"/>
 
     <ros2_control name="${name}" type="system">
       <hardware>
@@ -34,7 +37,7 @@
       <joint name="${prefix}joint_1">
         <command_interface name="position"/>
       <state_interface name="position">
-        <param name="initial_value">0.0</param>
+        <param name="initial_value">${initial_q[0]}</param>
       </state_interface>
       <state_interface name="velocity">
         <param name="initial_value">0.0</param>
@@ -43,7 +46,7 @@
       <joint name="${prefix}joint_2">
         <command_interface name="position"/>
       <state_interface name="position">
-        <param name="initial_value">0.0</param>
+        <param name="initial_value">${initial_q[1]}</param>
       </state_interface>
       <state_interface name="velocity">
         <param name="initial_value">0.0</param>
@@ -52,7 +55,7 @@
       <joint name="${prefix}joint_3">
         <command_interface name="position"/>
       <state_interface name="position">
-        <param name="initial_value">-1.57</param>
+        <param name="initial_value">${initial_q[2]}</param>
       </state_interface>
       <state_interface name="velocity">
         <param name="initial_value">0.0</param>
@@ -61,7 +64,7 @@
       <joint name="${prefix}joint_4">
         <command_interface name="position"/>
       <state_interface name="position">
-        <param name="initial_value">0.0</param>
+        <param name="initial_value">${initial_q[3]}</param>
       </state_interface>
       <state_interface name="velocity">
         <param name="initial_value">0.0</param>
@@ -70,7 +73,7 @@
       <joint name="${prefix}joint_5">
         <command_interface name="position"/>
       <state_interface name="position">
-        <param name="initial_value">0.0</param>
+        <param name="initial_value">${initial_q[4]}</param>
       </state_interface>
       <state_interface name="velocity">
         <param name="initial_value">0.0</param>
@@ -79,7 +82,7 @@
       <joint name="${prefix}joint_6">
         <command_interface name="position"/>
       <state_interface name="position">
-        <param name="initial_value">0.0</param>
+        <param name="initial_value">${initial_q[5]}</param>
       </state_interface>
       <state_interface name="velocity">
         <param name="initial_value">0.0</param>
